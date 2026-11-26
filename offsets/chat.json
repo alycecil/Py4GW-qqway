@@ -85,30 +85,40 @@
   },
   "resolvers": {
     "get_sender_color_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_target", "op": "scan", "pattern": "get_sender_color_func", "out": "scan" },
         { "name": "to_function_start", "op": "to_function_start", "in": "scan", "out": "final" }
       ]
     },
     "get_message_color_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_target", "op": "scan", "pattern": "get_message_color_func", "out": "scan" },
         { "name": "to_function_start", "op": "to_function_start", "in": "scan", "out": "final" }
       ]
     },
     "send_chat_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_target", "op": "scan", "pattern": "send_chat_func", "out": "scan" },
         { "name": "to_function_start", "op": "to_function_start", "in": "scan", "out": "final" }
       ]
     },
     "start_whisper_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_target", "op": "scan", "pattern": "start_whisper_func", "out": "scan" },
         { "name": "to_function_start", "op": "to_function_start", "in": "scan", "out": "final" }
       ]
     },
     "add_to_chat_log_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_target", "op": "scan", "pattern": "add_to_chat_log_func", "out": "scan" },
         { "name": "to_function_start", "op": "to_function_start", "in": "scan", "out": "final" }
@@ -124,6 +134,8 @@
       ]
     },
     "recv_whisper_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_target", "op": "scan", "pattern": "recv_whisper_func", "out": "scan" },
         { "name": "to_function_start", "op": "to_function_start", "in": "scan", "out": "final" }
@@ -148,6 +160,8 @@
       ]
     },
     "uicallback_assign_editable_text_func": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "find_string_use", "op": "find_use_of_string", "pattern": "uicallback_assign_editable_text", "out": "string_use" },
         { "name": "to_function_start", "op": "to_function_start", "in": "string_use", "out": "final" }
@@ -163,6 +177,8 @@
       ]
     },
     "chat_timestamps_patch_addr": {
+      "log_level": "warning",
+      "on_fail": "continue",
       "steps": [
         { "name": "scan_patch_addr", "op": "scan", "pattern": "chat_timestamps_patch", "out": "final" }
       ]

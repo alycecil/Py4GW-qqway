@@ -10,6 +10,7 @@ from Py4GWCoreLib.py4gwcorelib_src.Utils import Utils
 
 
 MASOCHISM_ID = Skill.GetID("Masochism")
+DARK_AURA_ID = Skill.GetID("Dark_Aura")
 SOUL_TAKER_ID = Skill.GetID("Soul_Taker")
 TWIN_MOON_SWEEP_ID = Skill.GetID("Twin_Moon_Sweep")
 EREMITES_ATTACK_ID = Skill.GetID("Eremites_Attack")
@@ -33,6 +34,12 @@ SIGNET_OF_CORRUPTION_IDS = (
     SIGNET_OF_CORRUPTION_KURZICK_ID,
     SIGNET_OF_CORRUPTION_LUXON_ID,
 )
+
+# Sacrifice-spam pacing for the aura upkeep below: Masochism pays a 3%
+# max Health sacrifice on every spell cast, so under Dark Aura each aura
+# re-up detonates around us. 123 ms is the tight aftercast that spam
+# sustains; raise it back toward 250 if live casts start queueing.
+AURA_AFTERCAST_MS = 123
 
 
 class Soul_Taker_Scythe(BuildMgr):
@@ -154,7 +161,25 @@ class Soul_Taker_Scythe(BuildMgr):
             return True
 
         if self.IsSkillEquipped(MASOCHISM_ID) and (
-            yield from self.skillbook.Necromancer.SoulReaping.Masochism()
+            yield from self.skillbook.Necromancer.SoulReaping.Masochism(
+                aftercast_delay=AURA_AFTERCAST_MS,
+            )
+        ):
+            return True
+
+        # Dark Aura detonates on every sacrifice, and Masochism pays a 3%
+        # max Health sacrifice on each spell cast - so every aura re-up and
+        # every Soul Taker swing hits everything adjacent. self_only: the
+        # aura's caster pays the per-detonation Health, so it belongs on us,
+        # mirroring the N/A dagger bar. Sits behind Masochism so the +2
+        # Death Magic snapshot lands on the aura.
+        if self.IsSkillEquipped(DARK_AURA_ID) and (
+            yield from self.skillbook.Necromancer.DeathMagic.Dark_Aura(
+                required_skill_id=SOUL_TAKER_ID,
+                other_ally=False,
+                self_only=True,
+                aftercast_delay=AURA_AFTERCAST_MS,
+            )
         ):
             return True
 
@@ -193,6 +218,7 @@ class Soul_Taker_Scythe(BuildMgr):
                 yield from flash_cast(
                     refresh_window_ms=1200,
                     min_self_energy_pct=flash_chain_floor,
+                    aftercast_delay=AURA_AFTERCAST_MS,
                 )
             ):
                 return True

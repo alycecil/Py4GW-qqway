@@ -59,6 +59,7 @@ class Destructive_Was_Glaive(BuildMgr):
 
     Matches OAWjMwhjITEbOOeTIALT7i0lXMA and its variants
     (OAWiMwiMpBQs54sLuMhLSXiAA, OAWiMwiMpBQs54sLuMlBQXiAA,
+    OAWiMwiMRs544NtLuMlBQXiAA,
     OAWjMwhjIT7iEbOO0lLTZAXMIAA, OAWjEYDs4SZAEbOOeTTALT0lIAA):
     the five skills common to every variant are required, the rest are
     optional and only fire when equipped.

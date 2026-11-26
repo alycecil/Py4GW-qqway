@@ -43,7 +43,7 @@ class SoulReaping:
     #endregion
 
     #region M
-    def Masochism(self, assume_active_ms: int = 25000) -> BuildCoroutine:
+    def Masochism(self, assume_active_ms: int = 25000, aftercast_delay: int = 250) -> BuildCoroutine:
         masochism_id: int = Skill.GetID("Masochism")
 
         if not self.build.IsSkillEquipped(masochism_id):
@@ -74,7 +74,7 @@ class SoulReaping:
         cast_result = yield from self.build.CastSkillID(
             skill_id=masochism_id,
             log=False,
-            aftercast_delay=250,
+            aftercast_delay=aftercast_delay,
         )
         if cast_result:
             assumed_effects[masochism_id] = now_ms + max(0, int(assume_active_ms))

@@ -21,6 +21,7 @@ class EarthPrayers:
         *,
         refresh_window_ms: int = 1200,
         min_self_energy_pct: float = 0.0,
+        aftercast_delay: int = 250,
     ) -> BuildCoroutine:
         aura_of_thorns_id: int = Skill.GetID("Aura_of_Thorns")
         player_agent_id = Player.GetAgentID()
@@ -42,7 +43,7 @@ class EarthPrayers:
         return (yield from self.build.CastSkillID(
             skill_id=aura_of_thorns_id,
             log=False,
-            aftercast_delay=250,
+            aftercast_delay=aftercast_delay,
         ))
     #endregion
 
@@ -52,6 +53,7 @@ class EarthPrayers:
         *,
         refresh_window_ms: int = 1200,
         min_self_energy_pct: float = 0.0,
+        aftercast_delay: int = 250,
     ) -> BuildCoroutine:
         dust_cloak_id: int = Skill.GetID("Dust_Cloak")
         player_agent_id = Player.GetAgentID()
@@ -73,7 +75,7 @@ class EarthPrayers:
         return (yield from self.build.CastSkillID(
             skill_id=dust_cloak_id,
             log=False,
-            aftercast_delay=250,
+            aftercast_delay=aftercast_delay,
         ))
     #endregion
 
@@ -83,6 +85,7 @@ class EarthPrayers:
         *,
         refresh_window_ms: int = 1200,
         min_self_energy_pct: float = 0.0,
+        aftercast_delay: int = 250,
     ) -> BuildCoroutine:
         staggering_force_id: int = Skill.GetID("Staggering_Force")
         player_agent_id = Player.GetAgentID()
@@ -104,6 +107,6 @@ class EarthPrayers:
         return (yield from self.build.CastSkillID(
             skill_id=staggering_force_id,
             log=False,
-            aftercast_delay=250,
+            aftercast_delay=aftercast_delay,
         ))
     #endregion

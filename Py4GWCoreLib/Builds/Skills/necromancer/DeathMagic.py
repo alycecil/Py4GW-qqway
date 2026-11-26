@@ -162,6 +162,7 @@ class DeathMagic:
         other_ally: bool = False,
         self_only: bool = False,
         assume_active_ms: int = 25000,
+        aftercast_delay: int = 250,
     ) -> BuildCoroutine:
         """Maintain Dark Aura on a sacrificing Necromancer.
 
@@ -255,7 +256,7 @@ class DeathMagic:
             skill_id=dark_aura_id,
             target_agent_id=target_agent_id,
             log=False,
-            aftercast_delay=250,
+            aftercast_delay=aftercast_delay,
         )
         if cast_result:
             assumed_targets[target_agent_id] = now_ms + max(0, int(assume_active_ms))
